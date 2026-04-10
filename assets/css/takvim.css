@@ -1,0 +1,188 @@
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+    display: block;
+}
+
+.page-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--clr-dark);
+    margin-bottom: 0.5rem;
+}
+
+.page-desc {
+    color: var(--clr-muted);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.calendar-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.month-block {
+    background: var(--clr-surface, #F5F4EF);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.month-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--clr-dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--clr-gold);
+    display: inline-block;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 38px);
+    gap: 6px;
+}
+
+.day-cell {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: default;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    user-select: none;
+}
+
+.day-cell.has-quote {
+    background: linear-gradient(135deg, rgba(217, 28, 36, 0.12), rgba(192, 154, 83, 0.18));
+    color: var(--clr-dark);
+    cursor: pointer;
+    border: 1px solid rgba(217, 28, 36, 0.15);
+}
+
+.day-cell.has-quote:hover {
+    transform: scale(1.2);
+    box-shadow: 0 6px 20px rgba(217, 28, 36, 0.2);
+    background: linear-gradient(135deg, rgba(217, 28, 36, 0.25), rgba(192, 154, 83, 0.3));
+    z-index: 10;
+}
+
+.day-cell.no-quote {
+    background: rgba(0,0,0,0.03);
+    color: rgba(0,0,0,0.2);
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.day-cell.today {
+    outline: 2px solid var(--clr-red);
+    outline-offset: 1px;
+}
+
+.tooltip {
+    position: fixed;
+    background: var(--clr-dark);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding: 0.85rem 1.1rem;
+    border-radius: 10px;
+    max-width: 320px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tooltip-theme {
+    display: inline-block;
+    background: var(--clr-red);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--clr-muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: block;
+}
+
+.legend-dot.has-quote {
+    background: linear-gradient(135deg, rgba(217, 28, 36, 0.2), rgba(192, 154, 83, 0.25));
+    border: 1px solid rgba(217, 28, 36, 0.2);
+}
+
+.legend-dot.no-quote {
+    background: rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+@media (max-width: 768px) {
+    main { padding: 1rem 1rem 2rem; }
+
+    .month-block { padding: 1rem 1.25rem; }
+
+    .days-grid {
+        grid-template-columns: repeat(auto-fill, 32px);
+        gap: 4px;
+    }
+
+    .day-cell {
+        width: 32px;
+        height: 32px;
+        font-size: 0.65rem;
+        border-radius: 6px;
+    }
+
+    .legend { flex-wrap: wrap; gap: 0.75rem; }
+}

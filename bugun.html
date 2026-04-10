@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atatürk'ün Sözleri Arşivi — T.C. Silivri Belediyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bugun.css?v=2.8">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D91C24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+  <div class="brand-stripe"></div>
+
+  <header>
+    <div class="logo-area">
+      <img src="assets/img/main-logo.svg" alt="Silivri Belediyesi" class="logo-img">
+      <div class="logo-text">
+        <span class="eyebrow">T.C. Silivri Belediyesi</span>
+        <h1>Atatürk'ün Sözleri Arşivi</h1>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="takvim" class="btn-api">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-3px; margin-right:4px;">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span class="btn-text">Takvim</span>
+      </a>
+      <a href="arama" class="btn-api">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-3px; margin-right:4px;">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <span class="btn-text">Arama</span>
+      </a>
+      <a href="docs" class="btn-api">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-3px; margin-right:4px;">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span class="btn-text">API Docs</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="container">
+      <div class="state-box">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">2026 &copy; T.C. Silivri Belediyesi Bilgi İşlem Müdürlüğü</div>
+    <div class="footer-right">Kaynaklar: TTAŞ, Nutuk, TBMM Zabıt Ceridesi</div>
+  </footer>
+
+  <script src="assets/js/bugun.js?v=3.6"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').then(reg => {
+          console.log('PWA ServiceWorker initialized:', reg.scope);
+        }).catch(err => {
+          console.log('PWA ServiceWorker failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Dokümantasyonu — T.C. Silivri Belediyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/docs.css?v=1.7">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D91C24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+
+<body>
+
+  <div class="brand-stripe"></div>
+
+  <aside>
+    <div class="brand-wrapper">
+      <div class="brand logo-area">
+        <img src="assets/img/main-logo.svg" alt="Silivri Belediyesi" class="logo-img">
+        <div class="logo-text">
+          <span class="eyebrow">T.C. Silivri Belediyesi</span>
+          <h1>Atatürk API</h1>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-btn" aria-label="Menü">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="nav-content" id="nav-content">
+      <ul class="nav-menu">
+        <li class="active"><a href="#intro">Giriş ve Kurallar</a></li>
+        <li><a href="#caching">Önbellekleme</a></li>
+        <li><a href="#errors">Hata Yönetimi</a></li>
+        <li><a href="#endpoints">Endpoints</a></li>
+        <li><a href="#schema">Yanıt Şeması</a></li>
+        <li><a href="#tester">Canlı Test</a></li>
+        <li><a href="#widget">Widget / PWA</a></li>
+      </ul>
+
+      <a href="./bugun" class="btn-return">Portala Dön</a>
+    </div>
+  </aside>
+
+  <main>
+    <h1 class="section-title">Dokümantasyon</h1>
+    <p class="section-desc">Günün sözü portalını besleyen RESTful API uç noktaları. Hızlı, statik JSON mimarisi ve
+      yüksek performanslı veri sunumu.</p>
+
+
+    <div style="margin-bottom: 3rem; font-family: var(--font-mono); font-size: 0.85rem;">
+      <span
+        style="color:var(--clr-muted); font-family:var(--font-ui); font-weight:700; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;">Base
+        URL</span>
+      <br>
+      <span
+        style="color:var(--clr-dark); font-weight:600; background: #FFFFFF; padding: 0.5rem 0.8rem; border: 1px solid var(--clr-border); border-radius: 6px; display: inline-block; margin-top: 0.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.02);"
+        id="base-url-display">/ataturk-api</span>
+    </div>
+
+
+    <h2 class="section-title" id="intro" style="margin-top: 2rem; font-size:2rem;">Giriş ve Kurallar</h2>
+    <div class="ep-info" style="margin-bottom: 3rem;">
+      <p>Atatürk API, T.C. Silivri Belediyesi tarafından kurumsal intranet ve dış web projelerinde "Günün Sözü"
+        gösterimlerini standartlaştırmak amacıyla geliştirilmiştir. API tamamen <strong>Public (Açık
+          Yönlendirme)</strong> olarak tasarlanmış olup herhangi bir API Kimliği (API Key) veya yetkilendirme başlığı
+        gerektirmez.</p>
+      <div class="alert-box alert-info" style="margin-top: 1rem;">
+        <strong>Rate Limiting (Adil Kullanım):</strong><br>
+        Sistem herhangi bir katı kısıtlama barındırmasa da, kurumsal ağların siber güvenlik duvarları tarafından
+        uygulanan saniyede 100 istek (100 req/sec) eşik değerine uyulması tavsiye edilir. Sistem, bellek bazlı (memory
+        cached) yapısı üzerinden çalıştığı için son derece yüksek performansa sahiptir.
+      </div>
+    </div>
+
+
+    <h2 class="section-title" id="caching" style="margin-top: 5rem; font-size:2rem;">Önbellekleme Mimarisi</h2>
+    <div class="ep-info" style="margin-bottom: 3rem;">
+      <p>Gereksiz ağ trafiğini optimize etmek amacıyla HTTP başlık (Header) seviyesinde dinamik
+        <code>Cache-Control</code> politikaları işlenmektedir:
+      </p>
+      <div style="margin-top: 1rem; display:flex; flex-direction:column; gap:1rem;">
+        <div class="alert-box">
+          <span class="method" style="background:#E3F2FD; color:#1565C0;">GÜNLÜK API</span><br>
+          <code>/api/today</code> uç noktasından dönen sonuç, istemcinin sunucusunda o günün <strong>gece yarısına
+            (00:00) kadar</strong> tutulur. Böylece kullanıcının gün içerisindeki girişlerinde sistemimize tekrar
+          bağlantı açılmaz.
+        </div>
+        <div class="alert-box">
+          <span class="method" style="background:#FFF3E0; color:#E65100;">TARİH API</span><br>
+          <code>/api/date/{MM-DD}</code> uç noktasından dönen veriler tarihte geriye dönük değişmeyeceği için
+          <strong>Immutable (Değişmez)</strong> etiketiyle istemcide uzun süre (max-age=31536000) önbellekte kalır.
+        </div>
+      </div>
+    </div>
+
+
+    <h2 class="section-title" id="errors" style="margin-top: 5rem; font-size:2rem;">Hata Yönetimi (Error Codes)</h2>
+    <div class="ep-info" style="margin-bottom: 5rem;">
+      <p>API standart HTTP durum kodlarını döndürür ve hata durumlarında makinece okunabilir net bir JSON şeması
+        paylaşır.</p>
+      <div class="code-wrap" style="margin-top: 1rem; margin-bottom:1.5rem;">
+        <div class="code-top">
+          <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:600; color:#E6222D;">404 Not
+            Found</span>
+        </div>
+        <pre><span class="cp">{</span>
+  <span class="ck">"error"</span><span class="cp">:</span> <span class="cs">"Belirtilen kritere uygun veri veya söz bulunamadı."</span><span class="cp">,</span>
+  <span class="ck">"date"</span><span class="cp">:</span>  <span class="cs">"13-41"</span>
+<span class="cp">}</span></pre>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 150px;">Durum Kodu</th>
+            <th>Açıklama / Sebep</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-key" style="color: #4CAF50;">200 OK</td>
+            <td>İstek başarıyla işlenmiş ve kayıt bulunmuştur.</td>
+          </tr>
+          <tr>
+            <td class="td-key" style="color: #F5A623;">400 Bad Request</td>
+            <td>Geçersiz bir tarih parametresi (Örn: <code style="font-family:var(--font-mono)">15-99</code> veya harf)
+              girilmesi.</td>
+          </tr>
+          <tr>
+            <td class="td-key" style="color: #E6222D;">404 Not Found</td>
+            <td>Geçerli bir tarih olmasına rağmen güne dair bir söz kaydı olmaması veya yanlış rota.</td>
+          </tr>
+          <tr>
+            <td class="td-key" style="color: #E6222D;">405 Method Not Allowed</td>
+            <td>Sadece <strong>GET</strong> istekleri desteklenmektedir. Harici metodlar reddedilir.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="endpoints"></div>
+    <h2 class="section-title" style="margin-top: 5rem; font-size:2rem; margin-bottom:2rem;">API Uç Noktaları</h2>
+
+
+    <div class="endpoint-card">
+      <div class="ep-header">
+        <span class="method">GET</span>
+        <span class="path">/api/today</span>
+        <span class="ep-title">Günün Sözü (Sunucu Saati)</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-info">
+          <p style="font-size:0.9rem; color:var(--clr-muted); margin-bottom: 1.5rem; font-weight:500;">Herhangi bir
+            parametre geremeksizin sunucunun bulunduğu zaman dilimine (İstanbul) göre günün sözünü döndürür.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Parametre</th>
+                <th>Tür</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="3" style="color:var(--clr-muted); text-align:center; padding-top:1rem; font-style:italic;">
+                  Parametre Gerektirmez</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ep-examples" style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div>
+            <span
+              style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">cURL
+              İsteği</span>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-target="curl1">Kopyala</button>
+              </div>
+              <pre
+                id="curl1"><span style="color:#D91C24; font-weight:600;">curl</span> <span style="color:#1565C0;">-X</span> GET "<span class="dyn-url"></span>/api/today"</pre>
+            </div>
+          </div>
+
+          <div>
+            <span
+              style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">JavaScript
+              (Fetch) İsteği</span>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-target="js1">Kopyala</button>
+              </div>
+              <pre id="js1"><span style="color:#008000; font-weight:600;">fetch</span>(<span class="cs">`<span class="dyn-url"></span>/api/today`</span>)
+  .<span style="color:#8A2BE2;">then</span>(res =&gt; res.<span style="color:#8A2BE2;">json</span>())
+  .<span style="color:#8A2BE2;">then</span>(data =&gt; console.<span style="color:#8A2BE2;">log</span>(data));</pre>
+            </div>
+          </div>
+
+          <div>
+            <span
+              style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">Örnek
+              Yanıt (200 OK)</span>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-target="res1">Kopyala</button>
+              </div>
+              <pre id="res1"><span class="cp">{</span>
+  <span class="ck">"date"</span><span class="cp">:</span> <span class="cs">"04-02"</span><span class="cp">,</span>
+  <span class="ck">"data"</span><span class="cp">:</span> <span class="cp">{</span>
+    <span class="ck">"date"</span><span class="cp">:</span>    <span class="cs">"04-02"</span><span class="cp">,</span>
+    <span class="ck">"quote"</span><span class="cp">:</span>   <span class="cs">"Hayatta en hakiki mürşit ilimdir."</span><span class="cp">,</span>
+    <span class="ck">"context"</span><span class="cp">:</span> <span class="cs">"Söylev ve Demeçler, 1923"</span><span class="cp">,</span>
+    <span class="ck">"theme"</span><span class="cp">:</span>   <span class="cs">"Bilim"</span><span class="cp">,</span>
+    <span class="ck">"source"</span><span class="cp">:</span>  <span class="cs">"Söylev ve Demeçler C.2"</span>
+  <span class="cp">}</span>
+<span class="cp">}</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="endpoint-card">
+      <div class="ep-header">
+        <span class="method">GET</span>
+        <span class="path">/api/date/<span class="param">{MM-DD}</span></span>
+        <span class="ep-title">Belirli Tarihe Ait Söz</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-info">
+          <p style="font-size:0.9rem; color:var(--clr-muted); margin-bottom: 1.5rem; font-weight:500;">Spesifik bir
+            tarihe (Örn: 29 Ekim için 10-29) ait söz kaydını döndürür.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Parametre</th>
+                <th>Tür</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-key">MM-DD</td>
+                <td class="td-type">path, string</td>
+                <td>İki haneli ay ve gün. Tire formatında.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ep-examples" style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div>
+            <span
+              style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">cURL
+              İsteği</span>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-target="curl2">Kopyala</button>
+              </div>
+              <pre
+                id="curl2"><span style="color:#D91C24; font-weight:600;">curl</span> <span style="color:#1565C0;">-X</span> GET "<span class="dyn-url"></span>/api/date/10-29"</pre>
+            </div>
+          </div>
+
+          <div>
+            <span
+              style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">JavaScript
+              (Fetch) İsteği</span>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-target="js2">Kopyala</button>
+              </div>
+              <pre id="js2"><span style="color:#008000; font-weight:600;">fetch</span>(<span class="cs">`<span class="dyn-url"></span>/api/date/10-29`</span>)
+  .<span style="color:#8A2BE2;">then</span>(res =&gt; res.<span style="color:#8A2BE2;">json</span>())
+  .<span style="color:#8A2BE2;">then</span>(data =&gt; console.<span style="color:#8A2BE2;">log</span>(data));</pre>
+            </div>
+          </div>
+
+          <div>
+            <span
+              style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">Örnek
+              Yanıt (200 OK)</span>
+            <div class="code-wrap">
+              <div class="code-top">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-target="res2">Kopyala</button>
+              </div>
+              <pre id="res2"><span class="cp">{</span>
+  <span class="ck">"date"</span><span class="cp">:</span> <span class="cs">"10-29"</span><span class="cp">,</span>
+  <span class="ck">"data"</span><span class="cp">:</span> <span class="cp">{</span>
+    <span class="ck">"date"</span><span class="cp">:</span>    <span class="cs">"10-29"</span><span class="cp">,</span>
+    <span class="ck">"quote"</span><span class="cp">:</span>   <span class="cs">"Cumhuriyet, bilhassa kimsesizlerin kimsesidir."</span>
+    <span class="cp">...</span>
+  <span class="cp">}</span>
+<span class="cp">}</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="endpoint-card">
+      <div class="ep-header">
+        <span class="method">GET</span>
+        <span class="path">/api/random</span>
+        <span class="ep-title">Rastgele Söz</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-info">
+          <p style="font-size:0.9rem; color:var(--clr-muted); font-weight:500;">Arşiv içerisinden rastgele seçilmiş bir
+            tarihi ve sözü döndürür. (No-store cache geçerlidir).</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="endpoint-card">
+      <div class="ep-header">
+        <span class="method">GET</span>
+        <span class="path">/api/list</span>
+        <span class="ep-title">Tüm Söz Tarihleri</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-info">
+          <p style="font-size:0.9rem; color:var(--clr-muted); font-weight:500;">Sistemde kayıtlı olan tüm sözlerin
+            geçerli listesi "MM-DD" formatında döndürülür.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="endpoint-card">
+      <div class="ep-header">
+        <span class="method">GET</span>
+        <span class="path">/api/theme/<span class="param">{tema}</span></span>
+        <span class="ep-title">Temaya Göre Filtreleme</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-info">
+          <p style="font-size:0.9rem; color:var(--clr-muted); margin-bottom: 1.5rem; font-weight:500;">Sözleri spesifik
+            bir tema değerine (Örn: Eğitim, Bağımsızlık) göre filtreler.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Parametre</th>
+                <th>Tür</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-key">tema</td>
+                <td class="td-type">path, string</td>
+                <td>Aranacak tema kelimesi (case-insensitive).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="endpoint-card">
+      <div class="ep-header">
+        <span class="method">GET</span>
+        <span class="path">/api/search?q=<span class="param">{kelime}</span></span>
+        <span class="ep-title">Gelişmiş Metin Araması</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-info">
+          <p style="font-size:0.9rem; color:var(--clr-muted); margin-bottom: 1.5rem; font-weight:500;">Söz, tema ve
+            bağlam içeriklerinde joker metin araması yapar.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Parametre</th>
+                <th>Tür</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-key">q</td>
+                <td class="td-type">query, string</td>
+                <td>Aranacak anahtar kelime (min 2 karakter).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <h2 class="section-title" id="schema" style="margin-top: 5rem; font-size:2rem;">Yanıt Şeması (Schema)</h2>
+    <div
+      style="background:var(--clr-surface); border:1px solid var(--clr-border); border-radius:12px; padding:2rem; margin-top:1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.02); max-width:100%; overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <td class="td-key">quote</td>
+            <td class="td-type">string</td>
+            <td>Sözün tam metni</td>
+          </tr>
+          <tr>
+            <td class="td-key">context</td>
+            <td class="td-type">string</td>
+            <td>Söylendiği yer veya zaman aralığı bağlamı</td>
+          </tr>
+          <tr>
+            <td class="td-key">theme</td>
+            <td class="td-type">string</td>
+            <td>İçerik teması (Bağımsızlık, Eğitim, v.b.)</td>
+          </tr>
+          <tr>
+            <td class="td-key">source</td>
+            <td class="td-type">string</td>
+            <td>Ait olduğu birincil kaynak eser</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="live-tester" id="tester">
+      <h2 class="section-title" style="font-size:2rem;">Terminal Test</h2>
+      <p class="section-desc" style="margin-bottom:0;">Live API entegrasyon arayüzü</p>
+
+      <div class="tester-inputs">
+        <div style="display:flex; gap:1rem; width:100%; max-width:380px;">
+          <select class="api-select" id="ep-select" style="flex:1;">
+            <option value="today">GET /api/today</option>
+            <option value="date">GET /api/date/{MM-DD}</option>
+            <option value="random">GET /api/random</option>
+            <option value="list">GET /api/list</option>
+            <option value="theme">GET /api/theme/{tema}</option>
+            <option value="search">GET /api/search?q=...</option>
+          </select>
+          <input type="text" class="api-input" id="date-input" value="10-29"
+            style="display:none; width:120px; flex-shrink:0; text-align:center;">
+        </div>
+        <button class="btn-run" id="send-btn" style="flex-shrink:0;">Çalıştır</button>
+      </div>
+
+      <div class="terminal-window" id="response-area">
+        <div class="terminal-header">
+          <div class="mac-dots"><span></span><span></span><span></span></div>
+          <span class="terminal-title">bash — ataturk-api</span>
+          <span id="res-status" style="display:none;"></span>
+        </div>
+        <div class="terminal-body" id="res-pre">
+          <div class="term-line"><span class="term-cmd">developer@silivribel-ataturk-api:~$</span> <span
+              class="cursor-blink"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="widget" style="margin-top: 5rem; font-size:2rem;">Widget (Iframe) / PWA Entegrasyonu
+    </h2>
+    <div class="ep-info" style="margin-bottom: 5rem;">
+      <p>Günün Sözü modülünü belediyenizin diğer web sitelerinde veya kurumsal portallarında zahmetsizce sergilemek için
+        hiçbir tasarım çakışması yaşamayan, izole Iframe Widget özelliğini kullanabilirsiniz.</p>
+
+      <div style="margin-top:2rem;">
+        <span
+          style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">Standart
+          Kullanım (Günün Sözü)</span>
+        <div class="code-wrap" style="margin-bottom: 2rem;">
+          <div class="code-top">
+            <div class="mac-dots"><span></span><span></span><span></span></div>
+          </div>
+          <pre><span style="color:#1565C0;">&lt;iframe</span> <span style="color:#D91C24;">src</span>=<span class="cs">"<span class="dyn-url"></span>/embed.html"</span> <span style="color:#D91C24;">width</span>=<span class="cs">"100%"</span> <span style="color:#D91C24;">height</span>=<span class="cs">"420"</span> <span style="color:#D91C24;">frameborder</span>=<span class="cs">"0"</span> <span style="color:#D91C24;">style</span>=<span class="cs">"border-radius:16px; overflow:hidden;"</span><span style="color:#1565C0;">>&lt;/iframe&gt;</span></pre>
+        </div>
+
+        <span
+          style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem;">Spesifik
+          Kullanım (Parametreli)</span>
+        <div class="code-wrap">
+          <div class="code-top">
+            <div class="mac-dots"><span></span><span></span><span></span></div>
+          </div>
+          <pre><span style="color:#73736D;">&lt;!-- /embed.html?mode=random --&gt;</span>
+<span style="color:#73736D;">&lt;!-- /embed.html?mode=theme&theme=Eğitim --&gt;</span>
+<span style="color:#1565C0;">&lt;iframe</span> <span style="color:#D91C24;">src</span>=<span class="cs">"<span class="dyn-url"></span>/embed.html?mode=random"</span> <span style="color:#D91C24;">width</span>=<span class="cs">"100%"</span> <span style="color:#D91C24;">height</span>=<span class="cs">"420"</span> <span style="color:#D91C24;">frameborder</span>=<span class="cs">"0"</span><span style="color:#1565C0;">>&lt;/iframe&gt;</span></pre>
+        </div>
+      </div>
+
+      <span
+        style="font-family:var(--font-ui); font-size:0.75rem; font-weight:700; color:var(--clr-muted); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:0.5rem; margin-top:2rem;">Canlı
+        Widget Önizlemesi</span>
+      <iframe src="./embed" width="100%" height="420" frameborder="0"
+        style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.05);"></iframe>
+
+      <div class="alert-box alert-info" style="margin-top: 2.5rem;">
+        <strong>Progressive Web App (PWA) Desteklenmektedir:</strong><br>
+        Ana arayüz sayfası, modern cihazlarda "Ana Ekrana Ekle (Add to Home Screen)" özelliğiyle tam
+        kapasiteli olarak yüklenebilir. Altyapıdaki ServiceWorker mimarisi, ağ bağlantısı kesildiğinde bile önbelleğe
+        alınmış son günün verilerini çevrimdışı (offline) olarak göstermeye devam eder.
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/docs.js?v=1.8"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const activeUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '') || '';
+      document.querySelectorAll('.dyn-url').forEach(el => {
+        el.textContent = activeUrl;
+      });
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => { });
+      });
+    }
+  </script>
+</body>
+
+</html>

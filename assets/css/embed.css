@@ -1,0 +1,217 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.widget-root {
+    container-type: size;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--clr-bg);
+    position: relative;
+}
+
+.w-stripe {
+    height: 6px;
+    width: 100%;
+    background: var(--clr-red);
+    flex-shrink: 0;
+}
+
+.w-header {
+    padding: clamp(10px, 3cqh, 20px) clamp(1rem, 5cqw, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.w-header img {
+    height: clamp(28px, 8cqmin, 45px);
+    width: auto;
+    object-fit: contain;
+}
+
+.w-logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.w-eyebrow {
+    font-family: var(--font-ui);
+    font-size: clamp(8px, 1.5cqmin, 11px);
+    font-weight: 800;
+    color: var(--clr-red);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.w-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(12px, 2.5cqmin, 20px);
+    line-height: 1;
+    color: var(--clr-dark);
+    margin-top: 2px;
+}
+
+.w-main {
+    flex: 1;
+    padding: 0 clamp(1rem, 5cqw, 3rem) clamp(1rem, 5cqh, 2rem) clamp(1rem, 5cqw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.w-watermark {
+    position: absolute;
+    top: -2%;
+    left: 0%;
+    font-family: var(--font-serif);
+    font-size: clamp(60px, 30cqmin, 150px);
+    line-height: 0.8;
+    color: var(--clr-red);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.w-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: clamp(10px, 2cqmin, 14px);
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clr-gold);
+    margin-bottom: clamp(10px, 2cqh, 20px);
+    z-index: 5;
+    flex-shrink: 0;
+}
+
+.w-date::before,
+.w-date::after {
+    content: "";
+    display: block;
+    width: clamp(15px, 4cqw, 30px);
+    height: 2px;
+    background: var(--clr-gold);
+}
+
+.w-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(16px, 5cqmin, 40px);
+    line-height: 1.3;
+    color: var(--clr-dark);
+    margin-bottom: clamp(10px, 3cqh, 30px);
+    z-index: 5;
+    text-indent: -0.4em;
+    max-width: 55%;
+    transition: font-size 0.2s ease;
+}
+
+.w-meta {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: clamp(8px, 2cqh, 20px);
+    display: flex;
+    gap: clamp(10px, 3cqw, 30px);
+    z-index: 5;
+    flex-shrink: 0;
+    max-width: 55%;
+}
+
+.w-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2px, 1cqh, 6px);
+}
+
+.w-meta-label {
+    font-family: var(--font-ui);
+    font-size: clamp(8px, 1.5cqmin, 11px);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--clr-muted);
+}
+
+.w-meta-val {
+    font-family: var(--font-serif);
+    font-size: clamp(12px, 2cqmin, 18px);
+    font-weight: 600;
+    color: var(--clr-dark);
+}
+
+.w-meta-val.theme {
+    font-family: var(--font-ui);
+    font-style: italic;
+    color: var(--clr-red);
+}
+
+.w-portrait {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 85cqh;
+    width: auto;
+    max-width: 45cqw;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    filter: grayscale(100%) contrast(1.2);
+    pointer-events: none;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 20%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 20%);
+}
+
+.w-loader {
+    position: absolute;
+    inset: 0;
+    background: var(--clr-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--clr-muted);
+    font-size: 14px;
+    transition: opacity 0.4s ease;
+}
+
+.w-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.w-error {
+    color: var(--clr-red);
+    text-align: center;
+    padding: 20px;
+    z-index: 60;
+    background: var(--clr-bg);
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-weight: 600;
+}

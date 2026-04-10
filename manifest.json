@@ -1,0 +1,18 @@
+{
+  "name": "Atatürk Sözleri Arşivi",
+  "short_name": "Atatürk API",
+  "description": "T.C. Silivri Belediyesi, Atatürk Günün Sözü Arşivi",
+  "start_url": "bugun.html",
+  "display": "standalone",
+  "background_color": "#EAE8E1",
+  "theme_color": "#D91C24",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/img/main-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

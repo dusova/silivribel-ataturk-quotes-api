@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atatürk Sözü Widget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bugun.css?v=2.6">
+  <link rel="stylesheet" href="assets/css/embed.css?v=2.2">
+</head>
+
+<body>
+  <div class="widget-root">
+    <div class="w-stripe"></div>
+
+    <header class="w-header">
+      <img src="assets/img/main-logo.svg" alt="Silivri Belediyesi" draggable="false">
+      <div class="w-logo-text">
+        <span class="w-eyebrow">T.C. Silivri Belediyesi</span>
+        <span class="w-title">Atatürk Sözleri Arşivi</span>
+      </div>
+    </header>
+
+    <main class="w-main">
+      <div class="w-watermark">“</div>
+
+      <div class="w-date" id="w-date">Bugün</div>
+      <div class="w-quote" id="w-quote"></div>
+
+      <div class="w-meta">
+        <div class="w-meta-item">
+          <span class="w-meta-label">Bağlam / Yıl</span>
+          <span class="w-meta-val" id="w-context"></span>
+        </div>
+        <div class="w-meta-item">
+          <span class="w-meta-label">Tema</span>
+          <span class="w-meta-val theme" id="w-theme"></span>
+        </div>
+      </div>
+
+      <img src="assets/img/ata.webp" alt="" class="w-portrait" draggable="false">
+    </main>
+
+    <div class="w-loader" id="loader">
+      <div class="spinner"></div><span id="load-text">Yükleniyor...</span>
+    </div>
+    <div class="w-error" id="error"></div>
+  </div>
+
+  <script src="assets/js/embed.js?v=2.4"></script>
+</body>
+
+</html>
